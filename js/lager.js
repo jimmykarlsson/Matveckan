@@ -31,7 +31,7 @@ export function bytKod(k) {
 async function rpc(namn, args) {
   const r = await fetch(`${SUPABASE_URL.replace(/\/$/, '')}/rest/v1/rpc/${namn}`, {
     method: 'POST', signal: AbortSignal.timeout(10000),
-    headers: { 'Content-Type': 'application/json', apikey: SUPABASE_NYCKEL, Authorization: 'Bearer ' + SUPABASE_NYCKEL },
+    headers: { 'Content-Type': 'application/json', apikey: SUPABASE_NYCKEL },
     body: JSON.stringify(args),
   });
   const t = await r.text();
