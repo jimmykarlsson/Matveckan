@@ -1,0 +1,1 @@
+{ "name": "matveckan-hamta", "private": true, "type": "module", "scripts": { "test": "node --test" }, "dependencies": { "playwright": "^1.50.0" } }
