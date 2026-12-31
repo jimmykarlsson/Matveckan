@@ -73,6 +73,21 @@ function visaVecka() {
   <div class="rad"><button class="knapp" data-flik="handla">Visa inköpslistan</button><button class="knapp ljus" data-g="planera">Gör en ny plan</button></div></div>`;
 }
 
+// Texten som klistras in hos Claude. Bara det som handlas på ICA Kvantum och inte är avbockat.
+function icaText(satt) {
+  const i = inst(), k = inkop(plan(), i.port, erbj(), i.grans);
+  const rader = k.rader.filter(r => r.butik === 'ica' && !L.get(`kryss/${vecka}/${r.id}`)).map(r => {
+    const v = VAROR[r.id], o = r.erbj;
+    return `- ${v.n}, ${v.pack ? mangdText(r.id, Math.ceil(r.mangd)) : r.st ? `${r.st} st à ${mangdText(r.id, r.storlek)}` : mangdText(r.id, r.mangd)}${o ? ` (erbjudande: ${o.antal > 1 ? o.antal + ' för ' : ''}${String(o.pris).replace('.', ',')} kr${o.per === 'kg' ? '/kg' : ''}, ${o.namn})` : ''}`;
+  });
+  for (const n of L.nycklar(`egen/${vecka}/`)) { const x = L.get(n); if (!x.k) rader.push(`- ${x.n}`); }
+  if (!rader.length) return '';
+  return (satt === 'sjalv'
+    ? 'Lägg de här varorna i min inköpslista på ica.se, så att de syns i handscannern på ICA Kvantum Färjestaden. Rör inget annat i listan.'
+    : 'Lägg de här varorna i min korg på ICA Handla Online, ICA Kvantum Färjestaden. Välj ett vanligt, prisvärt alternativ. Säg till om något saknas. Boka ingen tid och betala inte, det gör jag själv.')
+    + `\n\nMatveckan, vecka ${veckonr(vecka)}:\n${rader.join('\n')}`;
+}
+
 function visaHandla() {
   const p = plan(), i = inst();
   if (!p) return `<div class="block"><h2>Listan är tom</h2><p>Planera veckan först, så fylls listan på.</p><button class="knapp" data-g="planera">Planera veckan</button></div>`;
@@ -93,6 +108,7 @@ function visaHandla() {
   const egna = L.nycklar(`egen/${vecka}/`);
   h += `<section class="butik"><h2>Annat ni behöver</h2>` + egna.map(n => { const x = L.get(n); return `<div class="vara"><input type="checkbox" id="${esc(n)}" data-egen="${esc(n)}" ${x.k ? 'checked' : ''}><label for="${esc(n)}"><b>${esc(x.n)}</b></label><button class="bort" data-bort="${esc(n)}">Ta bort</button></div>`; }).join('') +
   `<form class="egen" style="margin-top:14px"><input name="n" maxlength="60" placeholder="Frukt, yoghurt, blöjor" aria-label="Lägg till vara" autocomplete="off"><button class="knapp">Lägg till</button></form></section>`;
+  h += `<section class="butik"><h2>Skicka till ICA</h2><p style="margin:8px 0 14px">Knapparna kopierar det som inte är avbockat. Klistra in texten hos Claude, som lägger in varorna åt er.</p><div class="rad"><button class="knapp" data-g="sjalv">Handla själv</button><button class="knapp ljus" data-g="online">Handla online</button></div><p class="lugn" style="margin:12px 0 20px">Handla själv: varorna hamnar i ICAs inköpslista, som syns i handscannern. Handla online: varorna läggs i korgen och ni betalar själva.</p></section>`;
   const bas = [...new Set(p.flatMap(r => RATT[r]?.bas || []))];
   if (bas.length) h += `<section class="butik"><h2>Kolla att ni har hemma</h2><p style="margin:8px 0 20px">${bas.join(', ')}.</p></section>`;
   return h;
@@ -158,6 +174,10 @@ document.addEventListener('click', async ev => {
     const p = plan(), fast = {}; if (p) p.forEach((r, d) => { if (plus(vecka, d) < idag()) fast[d] = r; });
     if (p && L.nycklar(`kryss/${vecka}/`).some(n => L.get(n)) && !b.dataset.saker) { b.dataset.saker = 1; b.textContent = 'Ni har börjat handla. Planera om ändå?'; return; }
     nyPlan(fast); nota('Veckan är planerad');
+  } else if (s.g === 'sjalv' || s.g === 'online') {
+    const t = icaText(s.g);
+    if (!t) return nota('Allt på ICA-listan är redan avbockat');
+    try { await navigator.clipboard.writeText(t); nota('Kopierat. Klistra in hos Claude'); } catch { prompt('Kopiera texten:', t); }
   } else if (s.g === 'lank') {
     const u = location.origin + location.pathname + '#kod=' + encodeURIComponent(L.hamtaKod());
     try { await navigator.clipboard.writeText(u); nota('Länken är kopierad'); } catch { prompt('Kopiera länken:', u); }
