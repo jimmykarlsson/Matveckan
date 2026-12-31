@@ -1,6 +1,7 @@
 import { VAROR, RATTER, RATT, BUTIKER, AVD } from './data.js';
 import { inkop, planera, rattKr } from './pris.js';
 import * as L from './lager.js';
+import { rattIkon } from './ikoner.js';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -67,7 +68,7 @@ function visaVecka() {
   if (!p) return `<div class="block">${synkRuta()}<h2>Ingen plan för veckan än</h2><p>Appen väljer fem middagar bland era rätter. Den blandar fisk, kyckling, färs och korv och tar hänsyn till erbjudanden.</p><button class="knapp" data-g="planera">Planera veckan</button></div>`;
   const k = inkop(p, i.port, e, i.grans);
   return p.map((r, d) => { const dag = plus(vecka, d);
-    return `<button class="dag ${dagKlass(r)} ${dag === idag() ? 'idag' : dag < idag() ? 'forbi' : ''}" data-dag="${d}"><span class="d"><b>${dag === idag() ? 'I dag' : DAGAR[d].slice(0, 3)}</b>${kort(dag)}</span><span class="r">${dagNamn(r)}</span><span class="k">${RATT[r] ? RATT[r].tid + ' min' : ''}</span></button>`; }).join('') +
+    return `<button class="dag ${dagKlass(r)} ${dag === idag() ? 'idag' : dag < idag() ? 'forbi' : ''}" data-dag="${d}"><span class="d"><b>${dag === idag() ? 'I dag' : DAGAR[d].slice(0, 3)}</b>${kort(dag)}</span><span class="r">${dagNamn(r)}</span><span class="k">${rattIkon(r)}${RATT[r] ? RATT[r].tid + ' min' : ''}</span></button>`; }).join('') +
   `<div class="block">${synkRuta()}<p class="sum"><span>Att handla för</span><span>cirka ${kr(k.summa)}</span></p><p>${butikText(k)}</p><p class="lugn">${erbjText()}</p>
   <div class="rad"><button class="knapp" data-flik="handla">Visa inköpslistan</button><button class="knapp ljus" data-g="planera">Gör en ny plan</button></div></div>`;
 }
@@ -96,7 +97,7 @@ function visaHandla() {
   if (bas.length) h += `<section class="butik"><h2>Kolla att ni har hemma</h2><p style="margin:8px 0 20px">${bas.join(', ')}.</p></section>`;
   return h;
 }
-const valrad = (r, attr, e, port) => `<button class="val ${r.typ}" ${attr}><i></i><span><b>${r.n}</b><small>${r.tid} minuter</small></span><span>ca ${kr(rattKr(r.id, port, e))}</span></button>`;
+const valrad = (r, attr, e, port) => `<button class="val ${r.typ}" ${attr}><i>${rattIkon(r.id)}</i><span><b>${r.n}</b><small>${r.tid} minuter</small></span><span>ca ${kr(rattKr(r.id, port, e))}</span></button>`;
 function visaRatter() {
   const e = erbj(), { port } = inst(), f = x => RATTER.filter(r => !!r.reserv === x).map(r => valrad(r, `data-ratt="${r.id}"`, e, port)).join('');
   return `<div class="block"><div>${f(false)}</div><h2>I reserv</h2><p class="lugn">Snabba rätter att byta till när det krisar. Appen väljer dem aldrig själv.</p><div>${f(true)}</div><p class="lugn">Priset gäller det som går åt till ${port} portioner.</p></div>`;
@@ -109,6 +110,7 @@ function arkHtml() {
     return `<div class="arktopp"><div><h2 id="arkrubrik">Inställningar</h2></div>${stang}</div><div class="block" style="padding-top:0">
     ${val('port', 'Portioner per middag', [[4, '4'], [5, '5'], [6, '6'], [8, '8']])}
     ${val('grans', 'Åk till en butik till om det sparar', [[1, 'något alls'], [20, 'minst 20 kr'], [50, 'minst 50 kr'], [100, 'minst 100 kr']])}
+    <div class="falt"><label for="i-tema">Utseende i den här mobilen</label><select id="i-tema">${[['auto', 'Som mobilen'], ['ljust', 'Ljust'], ['morkt', 'Mörkt']].map(([v, t]) => `<option value="${v}" ${window.tema.val() === v ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
     <h2>Dela med familjen</h2>
     ${!L.konfig ? '<p>Delningen är inte påslagen än. Allt sparas bara i den här webbläsaren. Så här slår du på den: följ README i GitHub-repot.</p>' : `<form class="egen" data-kod><input name="kod" value="${esc(L.hamtaKod())}" placeholder="Familjekod" aria-label="Familjekod" autocomplete="off" autocapitalize="off"><button class="knapp">Spara</button></form>
     <p class="lugn">${{ synkad: 'Planen och listan delas.', felkod: 'Koden stämmer inte.', offline: 'Ingen kontakt med databasen just nu.', saknar: 'Ingen kod inskriven.' }[L.status.lage] || ''}</p>${L.hamtaKod() ? '<button class="knapp ljus" data-g="lank">Kopiera länk till familjen</button><p class="lugn">Den som har länken kan se och ändra planen, så skicka den bara till varandra.</p>' : ''}`}</div>`;
@@ -120,7 +122,7 @@ function arkHtml() {
   }
   const knappar = d == null ? '' : `<div class="rad"><button class="knapp" data-g="byt">Byt rätt</button>${r ? '<button class="knapp ljus" data-satt="rester">Vi äter rester</button>' : ''}</div>
   <div class="falt"><label for="flytta">Byt plats med</label><select id="flytta"><option value="">Välj dag</option>${DAGAR.map((n, x) => x === d ? '' : `<option value="${x}">${n}, ${dagNamn(plan()[x])}</option>`).join('')}</select></div>`;
-  const topp = `<div class="arktopp ${dagKlass(id)}"><div><h2 id="arkrubrik">${dagNamn(id)}</h2><p>${d != null ? DAGAR[d] + (r ? ', ' : '') : ''}${r ? `${r.tid} minuter, ${port} portioner` : ''}</p></div>${stang}</div>`;
+  const topp = `<div class="arktopp ${dagKlass(id)}">${rattIkon(id)}<div><h2 id="arkrubrik">${dagNamn(id)}</h2><p>${d != null ? DAGAR[d] + (r ? ', ' : '') : ''}${r ? `${r.tid} minuter, ${port} portioner` : ''}</p></div>${stang}</div>`;
   if (!r) return `${topp}<div class="block"><p>Inget läggs på inköpslistan för den här dagen.</p>${knappar}</div>`;
   return `${topp}<div class="block"><div><h2>Ingredienser</h2><ul class="ing">${Object.entries(r.i).map(([v, x]) => `<li><span>${VAROR[v].n}</span><span>${mangdText(v, x * port / 4)}</span></li>`).join('')}</ul></div>
   <p class="lugn">Från skafferiet: ${r.bas.join(', ')}.</p><div><h2>Gör så här</h2><ol class="gor">${r.g.map(s => `<li>${s}</li>`).join('')}</ol></div>${r.tips ? `<p>${r.tips}</p>` : ''}${port !== 4 ? '<p class="lugn">Mått i stegen är för 4 portioner.</p>' : ''}${knappar}</div>`;
@@ -163,7 +165,8 @@ document.addEventListener('click', async ev => {
 });
 document.addEventListener('change', ev => {
   const t = ev.target, s = t.dataset;
-  if (s.kryss) L.set(`kryss/${vecka}/${s.kryss}`, t.checked);
+  if (t.id === 'i-tema') window.tema.satt(t.value);
+  else if (s.kryss) L.set(`kryss/${vecka}/${s.kryss}`, t.checked);
   else if (s.egen) L.set(s.egen, { ...L.get(s.egen), k: t.checked });
   else if (s.inst) L.set('inst', { ...inst(), [s.inst]: +t.value });
   else if (t.id === 'flytta' && t.value) { const p = [...plan()], a = ark.dag, b = +t.value; [p[a], p[b]] = [p[b], p[a]]; ark = null; L.set('plan/' + vecka, p); nota('Dagarna har bytt plats'); }

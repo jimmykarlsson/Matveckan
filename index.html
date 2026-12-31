@@ -7,6 +7,21 @@
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#ffffff">
+<script>
+// Körs före sidan ritas, så att mörkt läge inte blinkar vitt.
+(() => {
+  const m = matchMedia('(prefers-color-scheme: dark)');
+  const val = () => { try { return localStorage.getItem('mv.tema') || 'auto'; } catch { return 'auto'; } };
+  const visa = v => {
+    const mork = v === 'morkt' || (v !== 'ljust' && m.matches);
+    document.documentElement.dataset.tema = mork ? 'morkt' : 'ljust';
+    document.querySelector('meta[name=theme-color]').content = mork ? '#121a26' : '#ffffff';
+  };
+  window.tema = { val, satt: v => { try { localStorage.setItem('mv.tema', v); } catch { /* sparas inte */ } visa(v); } };
+  m.addEventListener('change', () => visa(val()));
+  visa(val());
+})();
+</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Matveckan">
