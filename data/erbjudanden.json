@@ -1,6 +1,6 @@
 {
  "ica": {
-  "hamtad": "2026-12-31T12:59:51.404Z",
+  "hamtad": "2027-01-01T12:55:20.211Z",
   "lista": [
    {
     "namn": "Fond",
@@ -111,18 +111,6 @@
     "medlem": false
    },
    {
-    "namn": "Päron Migo 6-pack",
-    "text": "ICA. Nederländerna/Belgien. 900 g. Max 1 köp/hushåll. Jmfpris 22:22/kg. Ord.pris 29:90 kr. Gäller endast i fysisk butik. Gäller vid självscanning.",
-    "antal": 1,
-    "pris": 20,
-    "per": "st",
-    "min": 900,
-    "max": 900,
-    "enhet": "g",
-    "ord": 29.9,
-    "medlem": false
-   },
-   {
     "namn": "Nötmix",
     "text": "Estrella. 175-200 g. Max 1 köp/hushåll. Jmfpris 100:00-114:29/kg. Ord.pris 30:23 kr. Gäller endast i fysisk butik. Gäller vid självscanning.",
     "antal": 2,
@@ -168,6 +156,18 @@
     "max": 1500,
     "enhet": "ml",
     "ord": 18.2,
+    "medlem": false
+   },
+   {
+    "namn": "Päron Migo 6-pack",
+    "text": "ICA. Nederländerna/Belgien. 900 g. Max 1 köp/hushåll. Jmfpris 22:22/kg. Ord.pris 29:90 kr. Gäller endast i fysisk butik. Gäller vid självscanning.",
+    "antal": 1,
+    "pris": 20,
+    "per": "st",
+    "min": 900,
+    "max": 900,
+    "enhet": "g",
+    "ord": 29.9,
     "medlem": false
    },
    {
@@ -312,6 +312,18 @@
     "max": 250,
     "enhet": "g",
     "ord": 93.8,
+    "medlem": false
+   },
+   {
+    "namn": "Lösviktsgodis",
+    "text": "Ord.pris 112:62 kr. 30dgr.pris 89:00 kr. Gäller endast i fysisk butik.",
+    "antal": 1,
+    "pris": 99,
+    "per": "kg",
+    "min": null,
+    "max": null,
+    "enhet": null,
+    "ord": null,
     "medlem": false
    },
    {
@@ -1083,6 +1095,18 @@
     "medlem": false
    },
    {
+    "namn": "Excellence Mild 70%",
+    "text": "Lindt. 100 g. Jmfpris 299:00/kg. Ord.pris 42:08 kr. 30dgr.pris 42:08 kr.",
+    "antal": 1,
+    "pris": 29.9,
+    "per": "st",
+    "min": 100,
+    "max": 100,
+    "enhet": "g",
+    "ord": 42.08,
+    "medlem": false
+   },
+   {
     "namn": "Marina sallader, röror",
     "text": "Rydbergs. 175-200 g. Jmfpris 87:50-100:00/kg. Ord.pris 23:90-28:88 kr.",
     "antal": 2,
@@ -1404,18 +1428,6 @@
     "max": 400,
     "enhet": "g",
     "ord": 19.9,
-    "medlem": false
-   },
-   {
-    "namn": "Honungsmeloner",
-    "text": "Brasilien/Costa Rica. Ord.pris 27:90 kr.",
-    "antal": 1,
-    "pris": 20,
-    "per": "kg",
-    "min": null,
-    "max": null,
-    "enhet": null,
-    "ord": null,
     "medlem": false
    },
    {
@@ -1813,11 +1825,23 @@
     "enhet": "ml",
     "ord": 14.5,
     "medlem": false
+   },
+   {
+    "namn": "Honungsmeloner",
+    "text": "Brasilien/Costa Rica. Ord.pris 27:90 kr.",
+    "antal": 1,
+    "pris": 20,
+    "per": "kg",
+    "min": null,
+    "max": null,
+    "enhet": null,
+    "ord": null,
+    "medlem": false
    }
   ]
  },
  "coop": {
-  "hamtad": "2026-12-31T12:59:55.555Z",
+  "hamtad": "2027-01-01T12:55:24.735Z",
   "lista": [
    {
     "namn": "Entrecôte i bit/biff med kappa",
@@ -2398,7 +2422,7 @@
   ]
  },
  "maxi": {
-  "hamtad": "2026-12-31T12:59:57.919Z",
+  "hamtad": "2027-01-01T12:55:27.729Z",
   "lista": [
    {
     "namn": "Pizzakit",
@@ -2485,18 +2509,6 @@
     "medlem": false
    },
    {
-    "namn": "Citroner",
-    "text": "175-200 g. Jmfpris 30:00/kg. Ord.pris 6:90 kr.",
-    "antal": 4,
-    "pris": 24,
-    "per": "st",
-    "min": 175,
-    "max": 200,
-    "enhet": "g",
-    "ord": 6.9,
-    "medlem": false
-   },
-   {
     "namn": "Avokado",
     "text": "165 g. Jmfpris 55:56/kg. Ord.pris 13:75 kr.",
     "antal": 3,
@@ -2506,18 +2518,6 @@
     "max": 165,
     "enhet": "g",
     "ord": 13.75,
-    "medlem": false
-   },
-   {
-    "namn": "Brysselkål i påse",
-    "text": "500 g. Jmfpris 20:00/kg. Ord.pris 22:65 kr.",
-    "antal": 1,
-    "pris": 10,
-    "per": "st",
-    "min": 500,
-    "max": 500,
-    "enhet": "g",
-    "ord": 22.65,
     "medlem": false
    },
    {
@@ -2554,18 +2554,6 @@
     "max": 500,
     "enhet": "g",
     "ord": 72.4,
-    "medlem": false
-   },
-   {
-    "namn": "Apelsiner i nät",
-    "text": "1 kg. Jmfpris 15:00/kg. Ord.pris 21:90 kr.",
-    "antal": 1,
-    "pris": 15,
-    "per": "st",
-    "min": 1000,
-    "max": 1000,
-    "enhet": "g",
-    "ord": 21.9,
     "medlem": false
    },
    {
@@ -2614,6 +2602,18 @@
     "max": 250,
     "enhet": "g",
     "ord": 15.8,
+    "medlem": false
+   },
+   {
+    "namn": "Varmkorv",
+    "text": "460 g. Jmfpris 106:52/kg. Ord.pris 57:63 kr.",
+    "antal": 1,
+    "pris": 49,
+    "per": "st",
+    "min": 460,
+    "max": 460,
+    "enhet": "g",
+    "ord": 57.63,
     "medlem": false
    },
    {
@@ -3853,6 +3853,18 @@
     "medlem": false
    },
    {
+    "namn": "Mörkrets natur",
+    "text": "Nora Roberts. Ord.pris 109:00 kr. 30dgr.pris 109:00 kr.",
+    "antal": 1,
+    "pris": 69,
+    "per": "st",
+    "min": null,
+    "max": null,
+    "enhet": null,
+    "ord": 109,
+    "medlem": false
+   },
+   {
     "namn": "Marschaller",
     "text": "ICA. 2-pack. Ord.pris 20:50 kr.",
     "antal": 2,
@@ -3961,6 +3973,42 @@
     "medlem": false
    },
    {
+    "namn": "Avfallspåse",
+    "text": "ICA. 20-pack. Ord.pris 22:90 kr.",
+    "antal": 3,
+    "pris": 45,
+    "per": "st",
+    "min": null,
+    "max": null,
+    "enhet": null,
+    "ord": 22.9,
+    "medlem": false
+   },
+   {
+    "namn": "Stekpanna",
+    "text": "ICA Basic. Jmfpris 79:00/st. Ord.pris 99:90 kr. 30dgr.pris 99:90 kr.",
+    "antal": 1,
+    "pris": 79,
+    "per": "st",
+    "min": null,
+    "max": null,
+    "enhet": null,
+    "ord": 99.9,
+    "medlem": false
+   },
+   {
+    "namn": "Stekpanna",
+    "text": "ICA Basic. Jmfpris 59:00/st. Ord.pris 89:90 kr. 30dgr.pris 89:90 kr.",
+    "antal": 1,
+    "pris": 59,
+    "per": "st",
+    "min": null,
+    "max": null,
+    "enhet": null,
+    "ord": 89.9,
+    "medlem": false
+   },
+   {
     "namn": "Pitabröd",
     "text": "ICA. 375 g. Jmfpris 26:67/kg. Ord.pris 13:90 kr.",
     "antal": 5,
@@ -3970,6 +4018,30 @@
     "max": 375,
     "enhet": "g",
     "ord": 13.9,
+    "medlem": false
+   },
+   {
+    "namn": "Förvaringsburk 2-pack",
+    "text": "ICA Basic. Ord.pris 14:90 kr. 30dgr.pris 14:90 kr.",
+    "antal": 1,
+    "pris": 8,
+    "per": "st",
+    "min": null,
+    "max": null,
+    "enhet": null,
+    "ord": 14.9,
+    "medlem": false
+   },
+   {
+    "namn": "Förvaringsburk 2-pack",
+    "text": "ICA Basic. Ord.pris 19:90 kr. 30dgr.pris 19:90 kr.",
+    "antal": 1,
+    "pris": 14,
+    "per": "st",
+    "min": null,
+    "max": null,
+    "enhet": null,
+    "ord": 19.9,
     "medlem": false
    },
    {
