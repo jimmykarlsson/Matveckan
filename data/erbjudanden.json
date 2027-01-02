@@ -1,6 +1,6 @@
 {
  "ica": {
-  "hamtad": "2027-01-01T12:55:20.211Z",
+  "hamtad": "2027-01-02T11:35:10.275Z",
   "lista": [
    {
     "namn": "Fond",
@@ -1841,7 +1841,7 @@
   ]
  },
  "coop": {
-  "hamtad": "2027-01-01T12:55:24.735Z",
+  "hamtad": "2027-01-02T11:35:15.357Z",
   "lista": [
    {
     "namn": "Entrecôte i bit/biff med kappa",
@@ -2422,7 +2422,7 @@
   ]
  },
  "maxi": {
-  "hamtad": "2027-01-01T12:55:27.729Z",
+  "hamtad": "2027-01-02T11:35:18.424Z",
   "lista": [
    {
     "namn": "Pizzakit",
@@ -2828,18 +2828,6 @@
     "per": "kg",
     "min": 600,
     "max": 600,
-    "enhet": "g",
-    "ord": null,
-    "medlem": false
-   },
-   {
-    "namn": "Ryggbiff i bit",
-    "text": "Hacksta köttdisk. Ursprung Irland/UK. Ca 1000 g. Ord.pris 233:88 kr.",
-    "antal": 1,
-    "pris": 209,
-    "per": "kg",
-    "min": 1000,
-    "max": 1000,
     "enhet": "g",
     "ord": null,
     "medlem": false
@@ -4066,6 +4054,18 @@
     "max": 425,
     "enhet": "g",
     "ord": 202.53,
+    "medlem": false
+   },
+   {
+    "namn": "Ryggbiff i bit",
+    "text": "Hacksta köttdisk. Ursprung Irland/UK. Ca 1000 g. Ord.pris 233:88 kr.",
+    "antal": 1,
+    "pris": 199,
+    "per": "kg",
+    "min": 1000,
+    "max": 1000,
+    "enhet": "g",
+    "ord": null,
     "medlem": false
    }
   ]
